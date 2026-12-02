@@ -1,16 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-const Counter = () => {
-  const [count, setCount] = useState(0);
+const PageTimer = () => {
+  const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
-    document.title = `Count: ${count}`;
-  }, [count]); // Update title als count verandert
+    const intervalId = setInterval(() => {
+      setSeconds((seconds) => seconds + 1);
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    document.title = `Je bent er al ${seconds} seconden!`;
+  }, [seconds]);
 
   return (
     <section>
-      <p>{count}</p>
-      <button onClick={() => setCount(count + 1)}>+1</button>
+      <p>Je bent al {seconds} seconden op deze pagina.</p>
     </section>
   );
 };
+
+export default PageTimer;
