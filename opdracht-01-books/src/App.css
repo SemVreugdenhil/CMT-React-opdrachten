@@ -1,6 +1,5 @@
 
 
-
 li {
   list-style-type: none;
 }
@@ -13,4 +12,148 @@ ul {
 .layout {
   width: 80vw;
   margin: 0 auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fff;
+  color: #292d33;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.layout nav {
+  order: -1;
+  width: 100%;
+  background: #24292f;
+}
+
+.layout nav ul {
+  display: flex;
+  min-height: 106px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(2rem, 7vw, 5rem);
+  margin: 0;
+  padding: 0 clamp(1.5rem, 4vw, 3rem);
+}
+
+.layout nav li {
+  color: #f7f7f7;
+  font-size: 1.15rem;
+  list-style: none;
+}
+
+.layout > h1 {
+  margin: 2.5rem 1rem 2rem;
+  font-size: clamp(2.4rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.layout > h2 {
+  margin: -1rem 1rem 1.5rem;
+  color: #686d73;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.layout > section {
+  display: grid;
+  width: min(100% - 2rem, 820px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-self: center;
+  margin: 0 auto 3rem;
+}
+
+.layout > section > section {
+  min-width: 0;
+  padding: 2.5rem 1rem 1.5rem;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 16%);
+  text-align: center;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.layout > section > section:hover {
+  box-shadow: 0 7px 18px rgb(0 0 0 / 12%);
+  transform: translateY(-2px);
+}
+
+.layout > section > section h1 {
+  margin: 0 0 0.9rem;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.layout > section > section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.layout > section > section h3 {
+  margin: 0;
+}
+
+.layout > section > section img {
+  display: block;
+  width: 126px;
+  height: 193px;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.layout > section > section p {
+  margin: 0.85rem 0 0.6rem;
+  color: #686d73;
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+}
+
+.layout > section > section button {
+  min-width: 2.25rem;
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 5px;
+  background: #24292f;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.layout > section > section button:hover {
+  background: #3a424c;
+}
+
+@media (max-width: 760px) {
+  .layout > section {
+    max-width: 540px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout nav ul {
+    min-height: 76px;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .layout > section {
+    max-width: 320px;
+    grid-template-columns: 1fr;
+  }
 }
