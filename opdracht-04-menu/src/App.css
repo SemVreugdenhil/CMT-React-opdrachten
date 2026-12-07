@@ -1,3 +1,4 @@
+/* Existing Vite styles retained; the menu-specific rules below override the layout. */
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -39,4 +40,140 @@
 
 .read-the-docs {
   color: #888;
+}
+
+#root {
+  width: min(100% - 3rem, 1400px);
+  margin: 0 auto;
+  padding: 3.5rem 0;
+}
+
+#root > section > h1 {
+  position: relative;
+  margin: 0 0 3.5rem;
+  color: #102a42;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+#root > section > h1::after {
+  position: absolute;
+  right: 0;
+  bottom: -1rem;
+  left: 0;
+  width: 6rem;
+  height: 4px;
+  margin: 0 auto;
+  background: #c59d5f;
+  content: "";
+}
+
+#root > section > section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem 2rem;
+}
+
+#root > section > section > section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  grid-template-rows: auto auto;
+  column-gap: 1.5rem;
+  align-content: start;
+}
+
+#root > section > section > section > img {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 100%;
+  aspect-ratio: 1.5;
+  border: 3px solid #c59d5f;
+  border-radius: 5px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgb(16 42 66 / 12%);
+}
+
+#root > section > section > section > h2,
+#root > section > section > section > h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  border-bottom: 1px solid #cbd5df;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+#root > section > section > section > h2 {
+  overflow: hidden;
+  padding-right: 6rem;
+  color: #102a42;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+#root > section > section > section > h3 {
+  justify-self: end;
+  padding-left: 0.5rem;
+  background: #f1f5f8;
+  color: #b98c48;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#root > section > section > section > p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 1rem 0 0;
+  color: #617d98;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  #root > section > section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  #root {
+    width: min(100% - 2rem, 420px);
+    padding: 2.5rem 0;
+  }
+
+  #root > section > h1 {
+    margin-bottom: 2.75rem;
+  }
+
+  #root > section > section > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #root > section > section > section > img {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: 220px;
+  }
+
+  #root > section > section > section > h2,
+  #root > section > section > section > h3 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 1rem;
+  }
+
+  #root > section > section > section > p {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 0.95rem;
+  }
 }
